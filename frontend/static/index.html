@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Taskuri Finalizate</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Taskuri Finalizate</h1>
+    <table v-if="taskuri.length">
+      <thead>
+        <tr>
+          <th>Nr task</th>
+          <th>Locatia</th>
+          <th>Seria EGM</th>
+          <th>Tipul de Cabinet</th>
+          <th>Problema</th>
+          <th>Timpul</th>
+          <th>Comentariu Finalizare</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="task in taskuri" :key="task.Nr_task">
+          <td>{{ task.Nr_task }}</td>
+          <td>{{ task.Locatia }}</td>
+          <td>{{ task.Seria_EGM }}</td>
+          <td>{{ task.Tipul_de_Cabinet }}</td>
+          <td>{{ task.Problema }}</td>
+          <td>{{ task.Timpul }}</td>
+          <td>{{ task.Comentariu_Finalizare }}</td>
+          <td>{{ task.PROGRESS }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p v-else>Niciun task finalizat găsit.</p>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          taskuri: []
+        }
+      },
+      methods: {
+        async fetchData() {
+          try {
+            const res = await fetch("http://127.0.0.1:8000/taskuri_finalizate");
+            this.taskuri = await res.json();
+          } catch (err) {
+            console.error("Eroare la fetch:", err);
+          }
+        }
+      },
+      mounted() {
+        this.fetchData();
+        setInterval(this.fetchData, 10000); // actualizare la fiecare 10 secunde
+      }
+    }).mount("#app");
+  </script>
+</body>
+</html>

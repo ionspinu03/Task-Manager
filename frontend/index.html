@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taskuri Ultra Moderne cu Animății</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --secondary: #f43f5e;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --glass: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Reset și bază */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      height: 100%;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--light);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Efect de particule */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Container principal */
+    #app {
+      width: 100%;
+      min-height: 100vh;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Header animat */
+    .app-header {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .app-header::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--gray);
+      font-weight: 400;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Sectiuni taskuri */
+    .task-section {
+      width: 100%;
+      max-width: 1400px;
+      margin-bottom: 3rem;
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .task-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    }
+
+    .task-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--light);
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      height: 100%;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+
+    /* Tabele moderne */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      position: relative;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 800px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    thead tr {
+      background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+      color: white;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    thead th {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      position: relative;
+    }
+
+    thead th:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 60%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    tbody tr {
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    tbody tr::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.1), rgba(244, 63, 94, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    tbody tr:hover::after {
+      opacity: 1;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    tbody td {
+      padding: 1rem 1.25rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--light);
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    /* Status indicators */
+    .status {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-open {
+      background: rgba(59, 130, 246, 0.2);
+      color: #3b82f6;
+    }
+
+    .status-progress {
+      background: rgba(234, 179, 8, 0.2);
+      color: #eab308;
+    }
+
+    .status-completed {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+
+    /* Mesaje empty state */
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--gray);
+      font-size: 1.1rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Buton refresh */
+    .refresh-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+
+    .refresh-btn:hover {
+      transform: translateY(-3px) rotate(90deg);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.05); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      #app {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .task-section {
+        padding: 1rem;
+      }
+
+      thead th, tbody td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Efect de undă la click */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Scrollbar personalizat */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--primary), var(--secondary));
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Efect de hover pe celule */
+    td:hover {
+      transform: scale(1.02);
+      z-index: 1;
+    }
+
+    /* Efect de glow pe hover */
+    tr:hover td {
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Animatie pentru randuri */
+    .table-row {
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" tabindex="0">
+    <!-- Efect de particule -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <div class="app-header animate__animated animate__fadeInDown">
+      <h1>Task Management</h1>
+      <p class="subtitle">Monitorizare în timp real a stării taskurilor</p>
+    </div>
+
+    <!-- Sectiune Taskuri Deschise -->
+    <section class="task-section animate__animated animate__fadeIn">
+      <h2>Taskuri Deschise</h2>
+      <div class="table-container">
+        <table v-if="open.length" aria-label="Tabel taskuri deschise">
+          <thead>
+            <tr>
+              <th>Nr task</th>
+              <th>Locatia</th>
+              <th>Seria EGM</th>
+              <th>Tipul de Cabinet</th>
+              <th>Problema</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="(task, index) in open"
+              :key="task.Nr_task"
+              class="table-row"
+              :style="{ animationDelay: (index * 0.05) + 's' }"
+              @click="createRipple($event)"
+              @keydown.enter="$emit('select-task', task)"
+              >
+              <td>{{ task.Nr_task }}</td>
+              <td>{{ task.Locatia }}</td>
+              <td>{{ task.Seria_EGM }}</td>
+              <td>{{ task.Tipul_de_Cabinet }}</td>
+              <td>{{ task.Problema }}</td>
+              <td><span class="status status-open">{{ task.PROGRESS }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div v-else class="empty-state animate__animated animate__fadeIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; margin-bottom: 1rem;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p>Niciun task deschis găsit</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sectiune Taskuri în Progres -->
+    <section class="task-section animate__animated animate__fadeIn animate__delay-1s">
+      <h2>Taskuri în Progres</h2>
+      <div class="table-container">
+        <table v-if="inProgres.length" aria-label="Tabel taskuri în progres">
+          <thead>
+            <tr>
+              <th>Nr task</th>
+              <th>Locatia</th>
+              <th>Seria EGM</th>
+              <th>Tipul de Cabinet</th>
+              <th>Problema</th>
+              <th>Acceptat de</th>
+              <th>Timpul</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="(task, index) in inProgres"
+              :key="task.Nr_task"
+              class="table-row"
+              :style="{ animationDelay: (index * 0.05) + 's' }"
+              @click="createRipple($event)"
+              @keydown.enter="$emit('select-task', task)"
+              >
+              <td>{{ task.Nr_task }}</td>
+              <td>{{ task.Locatia }}</td>
+              <td>{{ task.Seria_EGM }}</td>
+              <td>{{ task.Tipul_de_Cabinet }}</td>
+              <td>{{ task.Problema }}</td>
+              <td>{{ task.accepted_by }}</td>
+              <td>{{ task.Timpul }}</td>
+              <td><span class="status status-progress">{{ task.PROGRESS }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div v-else class="empty-state animate__animated animate__fadeIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; margin-bottom: 1rem;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p>Niciun task în progres găsit</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sectiune Taskuri Finalizate -->
+    <section class="task-section animate__animated animate__fadeIn animate__delay-2s">
+      <h2>Taskuri Finalizate</h2>
+      <div class="table-container">
+        <table v-if="finalizate.length" aria-label="Tabel taskuri finalizate">
+          <thead>
+            <tr>
+              <th>Nr task</th>
+              <th>Locatia</th>
+              <th>Seria EGM</th>
+              <th>Tipul de Cabinet</th>
+              <th>Problema</th>
+              <th>Timpul</th>
+              <th>Comentariu Finalizare</th>
+              <th>Finalizat de</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="(task, index) in finalizate"
+              :key="task.Nr_task"
+              class="table-row"
+              :style="{ animationDelay: (index * 0.05) + 's' }"
+              @click="createRipple($event)"
+              @keydown.enter="$emit('select-task', task)"
+              >
+              <td>{{ task.Nr_task }}</td>
+              <td>{{ task.Locatia }}</td>
+              <td>{{ task.Seria_EGM }}</td>
+              <td>{{ task.Tipul_de_Cabinet }}</td>
+              <td>{{ task.Problema }}</td>
+              <td>{{ task.Timpul }}</td>
+              <td>{{ task.comentariu_finalizare }}</td>
+              <td>{{ task.accepted_by }}</td>
+              <td><span class="status status-completed">{{ task.PROGRESS }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div v-else class="empty-state animate__animated animate__fadeIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; margin-bottom: 1rem;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p>Niciun task finalizat găsit</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buton refresh -->
+    <button class="refresh-btn" @click="refreshData" aria-label="Refresh data">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <polyline points="1 20 1 14 7 14"></polyline>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          finalizate: [],
+          open: [],
+          inProgres: []
+        }
+      },
+      methods: {
+        async fetchFinalizate() {
+          try {
+            const res = await fetch("http://127.0.0.1:8000/taskuri_finalizate");
+            const data = await res.json();
+            this.finalizate = data.map(item => ({
+              ...item,
+              // Adaugă un ID unic pentru fiecare task pentru animații mai bune
+              uid: Math.random().toString(36).substr(2, 9)
+            }));
+          } catch (err) {
+            console.error("Eroare la fetch finalizate:", err);
+          }
+        },
+        async fetchOpen() {
+          try {
+            const res = await fetch("http://127.0.0.1:8000/taskuri_open");
+            const data = await res.json();
+            this.open = data.map(item => ({
+              ...item,
+              uid: Math.random().toString(36).substr(2, 9)
+            }));
+          } catch (err) {
+            console.error("Eroare la fetch open:", err);
+          }
+        },
+        async fetchInProgres() {
+          try {
+            const res = await fetch("http://127.0.0.1:8000/taskuri_in_progres");
+            const data = await res.json();
+            this.inProgres = data.map(item => ({
+              ...item,
+              uid: Math.random().toString(36).substr(2, 9)
+            }));
+          } catch (err) {
+            console.error("Eroare la fetch in progres:", err);
+          }
+        },
+        refreshData() {
+          this.fetchFinalizate();
+          this.fetchOpen();
+          this.fetchInProgres();
+          
+          // Adaugă o clasă de animație pentru feedback vizual
+          const refreshBtn = document.querySelector('.refresh-btn');
+          refreshBtn.classList.add('animate__animated', 'animate__rotateIn');
+          setTimeout(() => {
+            refreshBtn.classList.remove('animate__animated', 'animate__rotateIn');
+          }, 1000);
+        },
+        createRipple(event) {
+          const button = event.currentTarget;
+          const rect = button.getBoundingClientRect();
+          
+          const ripple = document.createElement('span');
+          ripple.classList.add('ripple');
+          
+          const size = Math.max(rect.width, rect.height);
+          const x = event.clientX - rect.left - size / 2;
+          const y = event.clientY - rect.top - size / 2;
+          
+          ripple.style.width = ripple.style.height = `${size}px`;
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          
+          button.appendChild(ripple);
+          
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        },
+        initParticles() {
+          const container = document.getElementById('particles');
+          const particleCount = 30;
+          
+          for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Poziție aleatorie
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            
+            // Dimensiune aleatorie
+            const size = Math.random() * 3 + 1;
+            
+            // Animatie aleatorie
+            const duration = Math.random() * 20 + 10;
+            const delay = Math.random() * 5;
+            
+            particle.style.left = `${posX}%`;
+            particle.style.top = `${posY}%`;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.opacity = Math.random() * 0.5 + 0.1;
+            particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+            
+            container.appendChild(particle);
+          }
+        }
+      },
+      mounted() {
+        this.fetchFinalizate();
+        this.fetchOpen();
+        this.fetchInProgres();
+        
+        // Actualizare automată la fiecare 10 secunde
+        setInterval(() => {
+          this.fetchFinalizate();
+          this.fetchOpen();
+          this.fetchInProgres();
+        }, 10000);
+        
+        // Inițializează efectul de particule
+        this.initParticles();
+      }
+    }).mount("#app");
+  </script>
+</body>
+</html>

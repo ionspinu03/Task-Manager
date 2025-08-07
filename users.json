@@ -1,0 +1,128 @@
+[
+  {
+    "id": "691759752",
+    "chat_id": 691759752,
+    "name": "Paraico Denis",
+    "function": "tehnic"
+  },
+  {
+    "id": 1197164567,
+    "chat_id": 1197164567,
+    "name": "Donica Vlad",
+    "function": "tehnic"
+  },
+  {
+    "id": "978207803",
+    "chat_id": 978207803,
+    "name": "Podaru Mihai",
+    "function": "tehnic"
+  },
+  {
+    "id": "5829285821",
+    "chat_id": 5829285821,
+    "name": "Ducari Andrei",
+    "function": "tehnic"
+  },
+  {
+    "id": 867229478,
+    "chat_id": 867229478,
+    "name": "Cretu Calin",
+    "function": "tehnic"
+  },
+  {
+    "id": "529184996",
+    "chat_id": 529184996,
+    "name": "Studeneanschi Andrei",
+    "function": "admin"
+  },
+  {
+    "id": "497674463",
+    "chat_id": 497674463,
+    "name": "Corcimari MIhai",
+    "function": "supervizor"
+  },
+  {
+    "id": "1592503446",
+    "chat_id": 1592503446,
+    "name": "Popovici Doina",
+    "function": "contabil"
+  },
+  {
+    "id": "523280137",
+    "chat_id": 523280137,
+    "name": "Danu Valeriu",
+    "function": "supervizor"
+  },
+  {
+    "id": "682037374",
+    "chat_id": 682037374,
+    "name": "Adam Ion",
+    "function": "tehnic"
+  },
+  {
+    "id": 706792232,
+    "chat_id": 706792232,
+    "name": "HelpDesk",
+    "function": "supervizor"
+  },
+  {
+    "id": "415912077",
+    "chat_id": 415912077,
+    "name": "Eftodii Victor",
+    "function": "tehnic"
+  },
+  {
+    "id": "841116116",
+    "chat_id": 841116116,
+    "name": "Vacarciuc Veaceslav",
+    "function": "tehnic"
+  },
+  {
+    "id": "621551367",
+    "chat_id": 621551367,
+    "name": "Neguta Adrian",
+    "function": "tehnic"
+  },
+  {
+    "id": 644251560,
+    "chat_id": 644251560,
+    "name": "Spinu Ion",
+    "function": "admin"
+  },
+  {
+    "id": "637230487",
+    "chat_id": 637230487,
+    "name": "Pinzari Radu",
+    "function": "supervizor"
+  },
+  {
+    "id": 636951748,
+    "chat_id": 636951748,
+    "name": "Spinu Constantin",
+    "function": "admin"
+  },
+  {
+    "id": "944001857",
+    "chat_id": 944001857,
+    "name": "Gatman Marcel",
+    "function": "tehnic"
+  },
+  {
+    "id": 1066651673,
+    "chat_id": 1066651673,
+    "name": "Gorceag Vasile",
+    "function": "tehnic"
+  },
+  {
+    "id": 6486694206,
+    "chat_id": 6486694206,
+    "name": "Gorceag Vasile",
+    "function": "admin"
+  },
+  {
+    "id": "703209135",
+    "chat_id": 703209135,
+    "name": "Ciobotaru Valentin",
+    "function": "tehnic"
+  }
+]

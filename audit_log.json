@@ -1,0 +1,214 @@
+[
+  {
+    "timestamp": "2025-08-07T10:43:02.372309",
+    "user_id": 644251560,
+    "action": "task_accepted",
+    "task_id": 28055,
+    "old_data": {
+      "Nr task": 28055,
+      "Unnamed: 0": "06/08/2025 17:46:02",
+      "Nume agent": "a.ducari",
+      "Locatia": "11-0004",
+      "LABEL": "CARD READER",
+      "Seria EGM": 755781,
+      "Tipul de Cabinet": "FV624A F2",
+      "Problema": "ADJ nu elibereaza cardul, se repeta",
+      "PROGRESS": "ACCEPTAT",
+      "accepted_by": 644251560,
+      "acceptance_time": "2025-08-07 10:43:02"
+    },
+    "changes": {
+      "PROGRESS": {
+        "old": "OPEN",
+        "new": "ACCEPTAT"
+      },
+      "accepted_by": {
+        "old": null,
+        "new": 644251560
+      },
+      "acceptance_time": {
+        "old": null,
+        "new": "2025-08-07 10:43:02"
+      }
+    },
+    "current_status": "ACCEPTAT"
+  },
+  {
+    "timestamp": "2025-08-07T12:25:23.268209",
+    "user_id": 644251560,
+    "action": "task_accepted",
+    "task_id": 28055,
+    "old_data": {
+      "Nr task": 28055,
+      "Unnamed: 0": "06/08/2025 17:46:02",
+      "Nume agent": "a.ducari",
+      "Locatia": "11-0004",
+      "LABEL": "CARD READER",
+      "Seria EGM": 755781,
+      "Tipul de Cabinet": "FV624A F2",
+      "Problema": "ADJ nu elibereaza cardul, se repeta",
+      "PROGRESS": "ACCEPTAT",
+      "accepted_by": 644251560,
+      "acceptance_time": "2025-08-07 12:25:23"
+    },
+    "changes": {
+      "PROGRESS": {
+        "old": "OPEN",
+        "new": "ACCEPTAT"
+      },
+      "accepted_by": {
+        "old": null,
+        "new": 644251560
+      },
+      "acceptance_time": {
+        "old": null,
+        "new": "2025-08-07 12:25:23"
+      }
+    },
+    "current_status": "ACCEPTAT"
+  },
+  {
+    "timestamp": "2025-08-07T12:25:58.570140",
+    "user_id": 644251560,
+    "action": "task_accepted",
+    "task_id": 28056,
+    "old_data": {
+      "Nr task": 28056,
+      "Unnamed: 0": "06/08/2025 18:34:08",
+      "Nume agent": "a.ducari",
+      "Locatia": "11-0004",
+      "LABEL": "CARD READER",
+      "Seria EGM": 755769,
+      "Tipul de Cabinet": "FV624A F2",
+      "Problema": "egm blocheaza des cardurile",
+      "PROGRESS": "ACCEPTAT",
+      "accepted_by": 644251560,
+      "acceptance_time": "2025-08-07 12:25:58",
+      "assigned_by": null
+    },
+    "changes": {
+      "PROGRESS": {
+        "old": "OPEN",
+        "new": "ACCEPTAT"
+      },
+      "accepted_by": {
+        "old": null,
+        "new": 644251560
+      },
+      "acceptance_time": {
+        "old": null,
+        "new": "2025-08-07 12:25:58"
+      }
+    },
+    "current_status": "ACCEPTAT"
+  },
+  {
+    "timestamp": "2025-08-07T12:26:28.032797",
+    "user_id": 644251560,
+    "action": "task_completed",
+    "task_id": 28056,
+    "old_data": {
+      "Nr task": 28056,
+      "Unnamed: 0": "06/08/2025 18:34:08",
+      "Nume agent": "a.ducari",
+      "Locatia": "11-0004",
+      "LABEL": "CARD READER",
+      "Seria EGM": 755769,
+      "Tipul de Cabinet": "FV624A F2",
+      "Problema": "egm blocheaza des cardurile",
+      "PROGRESS": "FINALIZAT",
+      "accepted_by": 644251560,
+      "acceptance_time": "2025-08-07 12:25:58",
+      "assigned_by": null,
+      "comentariu_finalizare": "Iddhgg gf hhgg",
+      "completion_time": "2025-08-07 12:26:27",
+      "closed_by": 644251560
+    },
+    "changes": {
+      "PROGRESS": {
+        "old": "ACCEPTAT",
+        "new": "FINALIZAT"
+      },
+      "comentariu_finalizare": {
+        "old": null,
+        "new": "Iddhgg gf hhgg"
+      },
+      "completion_time": {
+        "old": null,
+        "new": "2025-08-07 12:26:27"
+      }
+    },
+    "current_status": "FINALIZAT"
+  },
+  {
+    "timestamp": "2025-08-07T12:27:51.683608",
+    "user_id": 644251560,
+    "action": "task_accepted",
+    "task_id": 28004,
+    "old_data": {
+      "Nr task": 28004,
+      "Unnamed: 0": "01/08/2025 13:03:31",
+      "Nume agent": "m.podaru",
+      "Locatia": "78-0034",
+      "LABEL": "MONITOR",
+      "Seria EGM": 793858,
+      "Tipul de Cabinet": "FV624A F2",
+      "Problema": "Monitorul cu TOUCH SCREEN cu artefacte. Problema se repeta. Monitorul trebuie inlocuit ",
+      "PROGRESS": "ACCEPTAT",
+      "accepted_by": 644251560,
+      "acceptance_time": "2025-08-07 12:27:51"
+    },
+    "changes": {
+      "PROGRESS": {
+        "old": "OPEN",
+        "new": "ACCEPTAT"
+      },
+      "accepted_by": {
+        "old": null,
+        "new": 644251560
+      },
+      "acceptance_time": {
+        "old": null,
+        "new": "2025-08-07 12:27:51"
+      }
+    },
+    "current_status": "ACCEPTAT"
+  },
+  {
+    "timestamp": "2025-08-07T12:28:08.666059",
+    "user_id": 644251560,
+    "action": "task_completed",
+    "task_id": 28055,
+    "old_data": {
+      "Nr task": 28055,
+      "Unnamed: 0": "06/08/2025 17:46:02",
+      "Nume agent": "a.ducari",
+      "Locatia": "11-0004",
+      "LABEL": "CARD READER",
+      "Seria EGM": 755781,
+      "Tipul de Cabinet": "FV624A F2",
+      "Problema": "ADJ nu elibereaza cardul, se repeta",
+      "PROGRESS": "FINALIZAT",
+      "accepted_by": 644251560,
+      "acceptance_time": "2025-08-07 12:25:23",
+      "comentariu_finalizare": "Sa facut",
+      "completion_time": "2025-08-07 12:28:08",
+      "closed_by": 644251560
+    },
+    "changes": {
+      "PROGRESS": {
+        "old": "ACCEPTAT",
+        "new": "FINALIZAT"
+      },
+      "comentariu_finalizare": {
+        "old": null,
+        "new": "Sa facut"
+      },
+      "completion_time": {
+        "old": null,
+        "new": "2025-08-07 12:28:08"
+      }
+    },
+    "current_status": "FINALIZAT"
+  }
+]
